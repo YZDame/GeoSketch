@@ -20,10 +20,10 @@ for n in ('LICENSE.txt', 'NOTICE.txt'):
     files['WebView2-' + n] = os.path.join(pkg, n)
 files['使用说明.txt'] = os.path.join(here, '使用说明.txt')
 version = sys.argv[2] if len(sys.argv) > 2 else ''
-out = os.path.join(B, 'GeoSketch-Windows' + ('-' + version if version else '') + '.zip')
+out = os.path.join(B, 'TSQX-Canvas-Windows' + ('-' + version if version else '') + '.zip')
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     for n, p in sorted(files.items()):
-        z.write(p, 'GeoSketch/' + n)
+        z.write(p, 'TSQX-Canvas/' + n)
 for n, p in sorted(files.items()):
     print(f'{os.path.getsize(p):>10}  {n}')
 print(out, os.path.getsize(out))

@@ -1,22 +1,24 @@
 <p align="center">
-  <img src="Icon/icon_1024.png" width="120" alt="GeoSketch 图标">
+  <img src="Icon/icon_1024.png" width="120" alt="TSQX Canvas 图标">
 </p>
 
-<h1 align="center">GeoSketch</h1>
+<h1 align="center">TSQX Canvas</h1>
 
 <p align="center">
-  为数学讲义而生的几何画板（macOS · Windows）<br>
+  面向数学教师与 AI Agent 的交互式数学绘图工作台（macOS · Windows · Web）<br>
   动态作图 · LaTeX 标注 · 函数与圆锥曲线 · 立体几何 · 一键导出 TikZ
 </p>
 
 <p align="center">
-  <a href="https://github.com/Allen-Lofy/GeoSketch/releases/latest"><b>⬇︎ 下载</b></a>
+  <a href="https://github.com/YZDame/GeoSketch/releases/latest"><b>⬇︎ 下载</b></a>
   &nbsp;·&nbsp; macOS 14 及以上（Apple 芯片 / Intel 通用）&nbsp;·&nbsp; Windows 10/11 测试版 &nbsp;·&nbsp; 免费 &nbsp;·&nbsp; <a href="docs/入门指南.md">入门指南</a>
 </p>
 
-![GeoSketch 主界面：三角形的外接圆，标注里的正弦定理随图形实时计算](docs/images/main.jpg)
+> **项目状态**：TSQX Canvas 是 [GeoSketch](https://github.com/Allen-Lofy/GeoSketch) 的独立 AGPL-3.0 fork，属于 TSQX 工具生态。目前仍使用原 GeoSketch 几何内核与构造脚本；TSQX 底层迁移尚未实现。保留原项目版权、许可证及贡献历史。
 
-GeoSketch 是一个几何画板，专门为写数学讲义、出题、备课设计：Mac 上是原生应用，Windows 有测试版。和几何画板、GeoGebra 一样可以动态作图，又补上了做讲义时最需要的几样：**标注直接写 LaTeX**，**立体几何好画**，**图能原样导出成 TikZ** 粘贴进 LaTeX 文档。
+![TSQX Canvas 主界面：三角形的外接圆，标注里的正弦定理随图形实时计算](docs/images/main.jpg)
+
+TSQX Canvas 是一个几何画板，专门为写数学讲义、出题、备课设计：Mac 上是原生应用，Windows 有测试版。和几何画板、GeoGebra 一样可以动态作图，又补上了做讲义时最需要的几样：**标注直接写 LaTeX**，**立体几何好画**，**图能原样导出成 TikZ** 粘贴进 LaTeX 文档。
 
 ## 拖一下，关系始终成立
 
@@ -82,7 +84,7 @@ GeoSketch 是一个几何画板，专门为写数学讲义、出题、备课设�
 - **和画布一致**：用的是和画布同一套尺寸规则，线宽、虚线、点、标注位置、坐标轴刻度一一对应，编译出来和画布上一样。
 - **代码可读**：点会命名成 `\coordinate (A)`，线段、圆、圆弧用 TikZ 原生命令，方便手动修改。
 - **其他格式**：也能导出 PDF（矢量）、PNG、SVG，或者直接拷贝成 PDF、SVG 粘贴到别处。SVG 里每个对象一组、线条保持描边，在 Illustrator、Affinity、Figma、Inkscape 里可以接着改。⌘C 默认拷贝成 PNG，可以在设置里改成 PDF 或 SVG。白色底色导出为透明。
-- **和 Word 往返**：⌘C 拷贝的图粘到 Word 里，再拷回 GeoSketch 可以接着编辑；PNG 和 .docx 也能拖回来。
+- **和 Word 往返**：⌘C 拷贝的图粘到 Word 里，再拷回 TSQX Canvas 可以接着编辑；PNG 和 .docx 也能拖回来。
 
 ![左：画布；右：导出的 TikZ 编译结果](docs/images/tikz.png)
 
@@ -113,17 +115,17 @@ GeoSketch 是一个几何画板，专门为写数学讲义、出题、备课设�
 
 ### macOS
 
-1. 从 [Releases](https://github.com/Allen-Lofy/GeoSketch/releases/latest) 下载 `GeoSketch-x.y.z.dmg`，打开后把 GeoSketch 拖进“应用程序”。
-2. GeoSketch 没有经过苹果公证，第一次打开会被拦截：
+1. 从 [Releases](https://github.com/YZDame/GeoSketch/releases/latest) 下载 `TSQX-Canvas-x.y.z.dmg`，打开后把 TSQX Canvas 拖进“应用程序”。
+2. TSQX Canvas 没有经过苹果公证，第一次打开会被拦截：
    - 打开“系统设置 → 隐私与安全性”，在页面下方点“仍要打开”；
    - 如果提示“已损坏”，在终端运行：
      ```bash
-     xattr -dr com.apple.quarantine /Applications/GeoSketch.app
+     xattr -dr com.apple.quarantine "/Applications/TSQX Canvas.app"
      ```
 
 ### Windows（测试版）
 
-1. 从 [Releases](https://github.com/Allen-Lofy/GeoSketch/releases/latest) 下载 `GeoSketch-Windows-x.y.z.zip`，整个解压，运行里面的 `GeoSketch.exe`，不用安装。
+1. 从 [Releases](https://github.com/YZDame/GeoSketch/releases/latest) 下载 `TSQX-Canvas-Windows-x.y.z.zip`，整个解压，运行里面的 `GeoSketch.exe`（暂保留兼容执行文件名），不用安装。
 2. 提示“已保护你的电脑”时，点“更多信息 → 仍要运行”。
 3. 需要 64 位的 Windows 10 或 11。和 Word、WPS 之间可以拷贝粘贴，拷回来仍能编辑。
 
@@ -132,7 +134,7 @@ GeoSketch 是一个几何画板，专门为写数学讲义、出题、备课设�
 | 操作 | Mac | Windows |
 |---|---|---|
 | 入门 | 帮助 → 入门，或右上角 ? | 同左 |
-| 设置 | 菜单栏 GeoSketch → 设置…（⌘,） | 右上角像两个滑块的按钮（Ctrl+,） |
+| 设置 | 菜单栏 TSQX Canvas → 设置…（⌘,） | 右上角像两个滑块的按钮（Ctrl+,） |
 | 切换工具 | V 选择、P 点、S 线段、L 直线、R 射线、C 圆、G 多边形、M 中点、I 交点、T 文本 | 同左 |
 | 多选 | ⌘ 或 ⇧ 单击，或在空白处拖动框选 | Ctrl 或 Shift 单击，或框选 |
 | 退回一步 | 作图途中单击右键 | 同左 |
@@ -149,24 +151,30 @@ GeoSketch 是一个几何画板，专门为写数学讲义、出题、备课设�
 
 ## 许可证
 
-GeoSketch 是自由软件，采用 [GNU AGPL-3.0](LICENSE)，另见[补充说明](LICENSE-ADDITIONAL.md)：
+TSQX Canvas 是自由软件，采用 [GNU AGPL-3.0](LICENSE)，另见[补充说明](LICENSE-ADDITIONAL.md)：
 
 - 免费使用、学习、修改和再分发；个人、学校、老师和培训机构（包括收费教学）都可以用。
 - 用它画的图、导出的图片和 TikZ 代码归你自己，可以用于任何目的，包括收费的讲义、试卷和出版物。
 - 分发修改版，或者把修改版做成网站、在线服务，需要同样以 AGPL-3.0 公开源码。
-- 修改版请换一个名称和图标，不要冒充官方版本。
+- 本 fork 使用独立名称与图标，不代表原 GeoSketch 或 TSQX 上游官方版本。
 
-官方下载只有本仓库的 [Releases](https://github.com/Allen-Lofy/GeoSketch/releases/latest)。用到的第三方软件和字体见[第三方声明](THIRD-PARTY-NOTICES.md)。
+TSQX Canvas 的发布入口为本 fork 的 [Releases](https://github.com/YZDame/GeoSketch/releases/latest)（如有发布）；原 GeoSketch 的官方下载仍为 [Allen-Lofy/GeoSketch Releases](https://github.com/Allen-Lofy/GeoSketch/releases/latest)。用到的第三方软件和字体见[第三方声明](THIRD-PARTY-NOTICES.md)。
 
 ---
+
+## 发展路线
+
+- **当前**：保留动态几何、LaTeX 标注、TikZ 导出、MCP 与现有 `.geosketch` 文档兼容性，建立独立品牌。
+- **下一阶段**：梳理现有构造模型与 [TSQX 上游语言](https://github.com/vEnhance/tsqx) 的映射，设计可双向同步的 TSQX 代码与画布适配层；以现有几何内核为基准验证拖动、约束、测量与导出行为。
+- **长期**：逐步将可表达的几何构造迁移至 TSQX 驱动的底层，并与 [TSQX Compiler](https://github.com/YZDame/tsqx-compiler)、[TSQX Book](https://github.com/YZDame/tsqx-book) 和 [TSQX Gen Skill](https://github.com/YZDame/tsqx-gen-skill) 协同。对 TSQX 暂不支持的能力保留兼容实现，不预先承诺全部功能等价。
 
 ## 开发
 
 用 Swift、SwiftUI 和 AppKit 编写，公式由 [MathJax](https://www.mathjax.org) 排版（[SwiftMath](https://github.com/mgriebling/SwiftMath) 作后备）。只需要 Command Line Tools，不需要 Xcode：
 
 ```bash
-./build.sh                        # 生成 build/GeoSketch.app
-open build/GeoSketch.app
+./build.sh                        # 生成 build/TSQX Canvas.app
+open "build/TSQX Canvas.app"
 swift test                        # 几何内核单元测试
 scripts/make-release.sh 0.2.0     # 打包通用版 DMG 到 build/release/
 ```
@@ -180,20 +188,20 @@ web/                    同一份代码编译成 WebAssembly，作为 Windows �
 windows/                Windows 桌面版：WebView2 窗口、系统剪贴板、文件关联（见 windows/README.md）
 ```
 
-Windows 版在 Mac 上也能编译：先 `web/build.sh`，再 `windows/build.sh`，成品是 `build/GeoSketch-Windows.zip`。
+Windows 版在 Mac 上也能编译：先 `web/build.sh`，再 `windows/build.sh`，成品是 `build/TSQX-Canvas-Windows.zip`。
 
-### 接入 MCP（让 AI 使用 GeoSketch）
+### 接入 MCP（让 AI 使用 TSQX Canvas）
 
-MCP 服务打包在 `GeoSketch.app/Contents/MacOS/geosketch-mcp`（stdio，无额外依赖），读写的就是 App 的模板文件夹 `~/Library/Application Support/GeoSketch`。App 开着时，模板库会自动刷新。
+MCP 服务打包在 `TSQX Canvas.app/Contents/MacOS/geosketch-mcp`（stdio，无额外依赖），读写的就是 App 的模板文件夹 `~/Library/Application Support/GeoSketch`。App 开着时，模板库会自动刷新。
 
 ```bash
-claude mcp add geosketch -s user -- /Applications/GeoSketch.app/Contents/MacOS/geosketch-mcp
+claude mcp add geosketch -s user -- "/Applications/TSQX Canvas.app/Contents/MacOS/geosketch-mcp"
 ```
 
 Claude Desktop：在 `~/Library/Application Support/Claude/claude_desktop_config.json` 的 `mcpServers` 里加：
 
 ```json
-"geosketch": { "command": "/Applications/GeoSketch.app/Contents/MacOS/geosketch-mcp" }
+"geosketch": { "command": "/Applications/TSQX Canvas.app/Contents/MacOS/geosketch-mcp" }
 ```
 
 提供的工具：

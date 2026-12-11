@@ -1,4 +1,4 @@
-# GeoSketch Windows 桌面版
+# TSQX Canvas Windows 桌面版
 
 网页版（`web/`）当界面，外面套一个 WebView2 窗口。这里只做网页做不了的事：
 
@@ -12,7 +12,7 @@
 
 C#，.NET Framework 4.8（Windows 10/11 自带），所以程序很小、不用装运行库，在 Mac 上也能编译：
 
-- `web/build.sh`，再 `windows/build.sh` → `build/GeoSketch-Windows.zip`
+- `web/build.sh`，再 `windows/build.sh` → `build/TSQX-Canvas-Windows.zip`
 - 需要 .NET SDK 8，默认在 `build/dotnet/` 里找
 - 格式的测试：`dotnet run --project windows/tests -- samples/png-with-metadata.png <输出文件夹>`
 - `GeoSketch.exe --dev`：可以用 F12
