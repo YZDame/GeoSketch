@@ -244,7 +244,7 @@ struct EditorCommands: Commands {
         }
         // ⌘H 等默认给画板用了：系统菜单项保留，但不再占着快捷键
         CommandGroup(replacing: .appVisibility) {
-            Button("隐藏 GeoSketch") { NSApp.hide(nil) }.keyboardShortcut(free(KeyCombo("h", .command)))
+            Button("隐藏 TSQX Canvas") { NSApp.hide(nil) }.keyboardShortcut(free(KeyCombo("h", .command)))
             Button("隐藏其他") { NSApp.hideOtherApplications(nil) }.keyboardShortcut(free(KeyCombo("h", [.command, .option])))
             Button("全部显示") { NSApp.unhideAllApplications(nil) }
         }

@@ -285,7 +285,7 @@ struct Request: Codable { var m: String; var k: String?; var v: String?; var x: 
     case "assign": app.assign(r.k ?? "", r.v); return done()
     case "settingsPage": app.settingsPage = Int(r.x ?? 0); app.shortcutNotice = nil; return done()
     case "resetPage": app.resetSettingsPage(); return done()
-    case "exportSettings": if let d = try? PreferencesFile.encode(settings: .shared, shortcuts: .shared, workspaces: .shared) { app.download("GeoSketch 设置.json", "application/json", d) }; return done()
+    case "exportSettings": if let d = try? PreferencesFile.encode(settings: .shared, shortcuts: .shared, workspaces: .shared) { app.download("TSQX Canvas 设置.json", "application/json", d) }; return done()
     case "importSettings":
         do { try PreferencesFile.apply(Data((r.v ?? "").utf8), settings: .shared, shortcuts: .shared, workspaces: .shared); _ = done(); return reply("") }
         catch { return reply("\((error as? PreferencesFile.Invalid)?.errorDescription ?? "读不了这个文件")") }
@@ -320,7 +320,7 @@ struct Request: Codable { var m: String; var k: String?; var v: String?; var x: 
     case "save": return reply(String(decoding: app.json, as: UTF8.self))
     case "new": app.load(SketchDocument.fresh().sketch); return done()
     case "load":
-        guard let s = try? JSONDecoder().decode(Sketch.self, from: Data((r.v ?? "").utf8)) else { return reply("这不是 GeoSketch 画板，或者文件已损坏") }
+        guard let s = try? JSONDecoder().decode(Sketch.self, from: Data((r.v ?? "").utf8)) else { return reply("这不是 TSQX Canvas / GeoSketch 画板，或者文件已损坏") }
         app.load(s)
         _ = done()
         return reply("")

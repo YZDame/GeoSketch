@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GeoSketch</title>
+<title>TSQX Canvas</title>
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
@@ -44,7 +44,7 @@
   <div id="prefs" hidden><div class="sheet wide" role="dialog" aria-modal="true"><h2>设置</h2><div id="prefs-body"><nav id="prefs-nav" aria-label="设置分页"></nav><div id="prefs-rows"></div></div><div class="foot"><button id="prefs-import">导入设置…</button><button id="prefs-export">导出设置…</button><span class="sp"></span><span class="cap">改动立即生效</span><button id="prefs-reset">恢复本页默认</button><button id="prefs-ok" class="primary">完成</button></div></div></div>
   <input id="file" type="file" hidden>
 </div>
-<div id="loading"><img src="icon.png" width="96" height="96" alt=""><p id="load-text">正在打开 GeoSketch…</p></div>
+<div id="loading"><img src="icon.png" width="96" height="96" alt=""><p id="load-text">正在打开 TSQX Canvas…</p></div>
 <script>try{const p=localStorage.getItem('geosketch-appearance')||'system';if(p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script><script>
 // 从磁盘直接打开时浏览器不让读旁边的文件，换到单文件版
 if (location.protocol === 'file:' && !window.GEO_WASM) { document.getElementById('load-text').innerHTML = '直接打开要用单文件版：<a href="GeoSketch.html">GeoSketch.html</a>'; location.replace('GeoSketch.html') }

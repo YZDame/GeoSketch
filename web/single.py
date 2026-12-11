@@ -31,5 +31,5 @@ rep('<script type="module" src="app.js"></script>', f'''<script id="wasm" type="
 }}</script>
 <script type="module">
 {safe(js)}</script>''')
-h = h.replace('<!doctype html>', '<!doctype html>\n<!-- GeoSketch 网页版（单文件）。许可证见 https://github.com/Allen-Lofy/GeoSketch ；内含 MathJax 3.2.2（Apache License 2.0） -->', 1)
+h = h.replace('<!doctype html>', '<!doctype html>\n<!-- TSQX Canvas 网页版（单文件），基于 GeoSketch。许可证见 https://github.com/YZDame/GeoSketch；原项目 https://github.com/Allen-Lofy/GeoSketch ；内含 MathJax 3.2.2（Apache License 2.0） -->', 1)
 open(os.path.join(d, 'GeoSketch.html'), 'w', encoding='utf-8').write(h)
