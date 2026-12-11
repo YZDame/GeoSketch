@@ -26,7 +26,7 @@ namespace GeoSketch
             args = args.Where(a => a != "--dev").ToArray();
             if (!File.Exists(Path.Combine(Home, "site", "geo.wasm")) || !File.Exists(Path.Combine(Home, "Microsoft.Web.WebView2.WinForms.dll")))
             {
-                MessageBox.Show("缺少文件。请先把整个压缩包解压出来，再运行里面的 GeoSketch.exe。", "GeoSketch", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("缺少文件。请先把整个压缩包解压出来，再运行里面的 GeoSketch.exe。", "TSQX Canvas", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             using (var mutex = new Mutex(true, "Local\\" + Name, out var first))

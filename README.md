@@ -14,7 +14,7 @@
   &nbsp;·&nbsp; macOS 14 及以上（Apple 芯片 / Intel 通用）&nbsp;·&nbsp; Windows 10/11 测试版 &nbsp;·&nbsp; 免费 &nbsp;·&nbsp; <a href="docs/入门指南.md">入门指南</a>
 </p>
 
-> **项目状态**：TSQX Canvas 是 [GeoSketch](https://github.com/Allen-Lofy/GeoSketch) 的独立 AGPL-3.0 fork，属于 TSQX 工具生态。目前仍使用原 GeoSketch 几何内核与构造脚本；TSQX 底层迁移尚未实现。保留原项目版权、许可证及贡献历史。
+> **项目状态**：TSQX Canvas 是 [GeoSketch](https://github.com/Allen-Lofy/GeoSketch) 的独立 AGPL-3.0 fork，属于 TSQX 工具生态。目前仍使用原 GeoSketch 几何内核与构造脚本；TSQX 底层迁移尚未实现。保留原项目版权、许可证及贡献历史。TSQX Canvas 与 TSQX 上游项目没有官方隶属关系。
 
 ![TSQX Canvas 主界面：三角形的外接圆，标注里的正弦定理随图形实时计算](docs/images/main.jpg)
 
@@ -189,6 +189,12 @@ windows/                Windows 桌面版：WebView2 窗口、系统剪贴板、
 ```
 
 Windows 版在 Mac 上也能编译：先 `web/build.sh`，再 `windows/build.sh`，成品是 `build/TSQX-Canvas-Windows.zip`。
+
+### 兼容性说明
+
+- 原 `.geosketch` 文件、剪贴板协议、模板目录、Swift 模块及 `geosketch-mcp` 命令暂时保留，以兼容现有工作流；新 macOS bundle ID 为 `local.tsqx.canvas`，应用偏好设置使用独立域，旧偏好可通过现有设置导出/导入迁移。
+- Windows 执行文件和 Web 单文件输出仍保留 `GeoSketch.exe` / `GeoSketch.html` 兼容文件名，但应用标题及发布包使用 TSQX Canvas 品牌。
+- 若与上游 GeoSketch 同时使用，请注意现阶段模板及部分本地数据仍可能共享；内核迁移不属于本次改名。
 
 ### 接入 MCP（让 AI 使用 TSQX Canvas）
 

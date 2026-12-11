@@ -39,7 +39,7 @@ namespace GeoSketch
             Slot = slot;
             this.first = first;
             this.initial = initial;
-            Text = "GeoSketch";
+            Text = "TSQX Canvas";
             AutoScaleMode = AutoScaleMode.Dpi;
             dark = LastDark();
             ApplyTheme();
@@ -108,11 +108,11 @@ namespace GeoSketch
                 if (IsDisposed) return;
                 if (e is WebView2RuntimeNotFoundException)
                 {
-                    if (MessageBox.Show(this, "这台电脑缺少微软的 WebView2 组件（Windows 11 自带，旧一些的 Windows 10 可能没有）。\n\n要打开微软的下载页面吗？装好后重新打开 GeoSketch。",
-                                        "GeoSketch", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                    if (MessageBox.Show(this, "这台电脑缺少微软的 WebView2 组件（Windows 11 自带，旧一些的 Windows 10 可能没有）。\n\n要打开微软的下载页面吗？装好后重新打开 TSQX Canvas。",
+                                        "TSQX Canvas", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
                         OpenLink("https://developer.microsoft.com/microsoft-edge/webview2/consumer/");
                 }
-                else MessageBox.Show(this, e.Message, "GeoSketch 打不开", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                else MessageBox.Show(this, e.Message, "TSQX Canvas 打不开", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Close();
                 return;
             }
@@ -184,9 +184,9 @@ namespace GeoSketch
                     ApplyTheme();
                     try { File.WriteAllText(ThemeFile, dark ? "dark" : "light"); } catch { }
                     return true;
-                case "title": Text = (a["changed"] is true ? "● " : "") + s("name") + " - GeoSketch"; return true;
+                case "title": Text = (a["changed"] is true ? "● " : "") + s("name") + " - TSQX Canvas"; return true;
                 case "ask":
-                    switch (MessageBox.Show(this, "要存储对“" + s("name") + "”的修改吗？", "GeoSketch", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question))
+                    switch (MessageBox.Show(this, "要存储对“" + s("name") + "”的修改吗？", "TSQX Canvas", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question))
                     {
                         case DialogResult.Yes: return "save";
                         case DialogResult.No: return "discard";
@@ -208,14 +208,14 @@ namespace GeoSketch
 
         Document Open()
         {
-            using (var d = new OpenFileDialog { Filter = "GeoSketch 画板|*.geosketch;*.json|所有文件|*.*" })
+            using (var d = new OpenFileDialog { Filter = "TSQX Canvas 画板|*.geosketch;*.json|所有文件|*.*" })
                 return d.ShowDialog(this) == DialogResult.OK ? Document.Read(d.FileName) : null;
         }
 
         Args Save(string path, string name, string text)
         {
             if (path == "")
-                using (var d = new SaveFileDialog { Filter = "GeoSketch 画板|*.geosketch", FileName = name, DefaultExt = "geosketch" })
+                using (var d = new SaveFileDialog { Filter = "TSQX Canvas 画板|*.geosketch", FileName = name, DefaultExt = "geosketch" })
                 {
                     if (d.ShowDialog(this) != DialogResult.OK) return null;
                     path = d.FileName;
@@ -283,7 +283,7 @@ namespace GeoSketch
                     if (e.Kind == CoreWebView2ScriptDialogKind.Alert) MessageBox.Show(this, e.Message, "GeoSketch");
                     else if (e.Kind == CoreWebView2ScriptDialogKind.Confirm)
                     {
-                        if (MessageBox.Show(this, e.Message, "GeoSketch", MessageBoxButtons.OKCancel) == DialogResult.OK) e.Accept();
+                        if (MessageBox.Show(this, e.Message, "TSQX Canvas", MessageBoxButtons.OKCancel) == DialogResult.OK) e.Accept();
                     }
                     else e.Accept();
                 }
