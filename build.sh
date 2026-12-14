@@ -1,5 +1,5 @@
 #!/bin/zsh
-# 编译并打包成 build/GeoSketch.app
+# 编译并打包成 build/TSQX Canvas.app
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -10,7 +10,7 @@ VERSION="${GEOSKETCH_VERSION:-${TAG#v}}"
 swift build -c "$CONFIG"
 BIN=".build/$CONFIG"
 
-APP="build/GeoSketch.app"
+APP="build/TSQX Canvas.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/GeoSketch" "$APP/Contents/MacOS/GeoSketch"
@@ -43,9 +43,9 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>GeoSketch</string>
-  <key>CFBundleDisplayName</key><string>GeoSketch</string>
-  <key>CFBundleIdentifier</key><string>local.geosketch</string>
+  <key>CFBundleName</key><string>TSQX Canvas</string>
+  <key>CFBundleDisplayName</key><string>TSQX Canvas</string>
+  <key>CFBundleIdentifier</key><string>local.tsqx.canvas</string>
   <key>CFBundleExecutable</key><string>GeoSketch</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
@@ -60,7 +60,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleDocumentTypes</key>
   <array>
     <dict>
-      <key>CFBundleTypeName</key><string>GeoSketch 画板</string>
+      <key>CFBundleTypeName</key><string>TSQX Canvas 画板</string>
       <key>CFBundleTypeRole</key><string>Editor</string>
       <key>LSHandlerRank</key><string>Owner</string>
       <key>LSItemContentTypes</key><array><string>local.geosketch.sketch</string></array>
@@ -70,7 +70,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <array>
     <dict>
       <key>UTTypeIdentifier</key><string>local.geosketch.sketch</string>
-      <key>UTTypeDescription</key><string>GeoSketch 画板</string>
+      <key>UTTypeDescription</key><string>TSQX Canvas 画板</string>
       <key>UTTypeConformsTo</key><array><string>public.json</string></array>
       <key>UTTypeTagSpecification</key>
       <dict><key>public.filename-extension</key><array><string>geosketch</string></array></dict>

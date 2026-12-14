@@ -1,4 +1,4 @@
-# GeoSketch 网页版
+# TSQX Canvas 网页版
 
 和 Mac 版共用同一份代码（`Sources/` 里是指向 Mac 源码的链接，`Shims/` 用来代替苹果的框架），编译成 WebAssembly 在浏览器里运行。
 

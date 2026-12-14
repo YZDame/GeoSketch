@@ -35,8 +35,8 @@ enum HelperTool {
             let env = ProcessInfo.processInfo.environment["GEOSKETCH_DEFAULTS"] ?? ""
             let bundle = Bundle.main.bundleIdentifier ?? ""
             if !env.isEmpty, let d = UserDefaults(suiteName: env) { self.init(defaults: d, domain: env) }
-            else if bundle.hasPrefix("local.geosketch") { self.init(defaults: .standard, domain: bundle) }
-            else { self.init(defaults: UserDefaults(suiteName: "local.geosketch") ?? .standard, domain: "local.geosketch") }
+            else if bundle == "local.tsqx.canvas" { self.init(defaults: .standard, domain: bundle) }
+            else { self.init(defaults: UserDefaults(suiteName: "local.tsqx.canvas") ?? .standard, domain: "local.tsqx.canvas") }
         }
 
         init(defaults: UserDefaults, domain: String) {
@@ -291,7 +291,7 @@ enum HelperTool {
 /// 别的进程（MCP）改了设置之后，让正在运行的 App 重新读取
 @MainActor
 enum PreferencesSync {
-    nonisolated static let name = Notification.Name("local.geosketch.preferencesChanged")
+    nonisolated static let name = Notification.Name("local.tsqx.canvas.preferencesChanged")
 
     nonisolated static func post(domain: String) {
         DistributedNotificationCenter.default().postNotificationName(name, object: domain, userInfo: nil, deliverImmediately: true)
@@ -300,7 +300,7 @@ enum PreferencesSync {
     private static var token: NSObjectProtocol?
 
     static func install() {
-        let domain = Bundle.main.bundleIdentifier ?? "local.geosketch"
+        let domain = Bundle.main.bundleIdentifier ?? "local.tsqx.canvas"
         DistributedNotificationCenter.default().suspended = false
         token = DistributedNotificationCenter.default().addObserver(forName: name, object: domain, queue: .main) { _ in
             MainActor.assumeIsolated {

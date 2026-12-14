@@ -170,7 +170,7 @@ function drawHelpNow() {
   N.replaceChildren(h, helpBody(i))
 }
 let helpItems = [], helpNow = ''
-const GUIDE = 'https://github.com/Allen-Lofy/GeoSketch/blob/main/docs/入门指南.md'
+const GUIDE = 'https://github.com/YZDame/GeoSketch/blob/main/docs/入门指南.md'
 /** 说明最上面的“入门”：可以收起，收起后一直收着，直到“帮助 → 入门” */
 function introBox(items) {
   const d = el('details', 'intro'), s = el('summary')
@@ -248,7 +248,7 @@ const exportItems = () => [{ t: '导出 PNG', run: run('cmd:exportPNG') }, { t: 
 $('b-export').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); popupMenu(r.right - 170, r.bottom + 4, exportItems()) }
 
 const menus = {
-  文件: () => [{ t: '新建', k: native ? '⌘N' : '', run: newDoc }, { t: '打开…', k: '⌘O', run: openFile }, { t: '存储', k: '⌘S', run: () => save() }, ...(native ? [{ t: '另存为…', k: '⇧⌘S', run: () => save(true) }, { sep: 1 }, { t: '双击 .geosketch 文件时用 GeoSketch 打开', run: () => native.register().then(() => note('已设好，双击 .geosketch 文件会用 GeoSketch 打开')).catch(e => note('没有设成：' + e.message)) }] : []), { sep: 1 }, { t: '插入图片或 Word 文档…', run: insertFile }, { sep: 1 }, ...exportItems(), { sep: 1 }, { t: '设置…', k: '⌘,', run: () => openPrefs(-1) }],
+  文件: () => [{ t: '新建', k: native ? '⌘N' : '', run: newDoc }, { t: '打开…', k: '⌘O', run: openFile }, { t: '存储', k: '⌘S', run: () => save() }, ...(native ? [{ t: '另存为…', k: '⇧⌘S', run: () => save(true) }, { sep: 1 }, { t: '双击 .geosketch 文件时用 TSQX Canvas 打开', run: () => native.register().then(() => note('已设好，双击 .geosketch 文件会用 TSQX Canvas 打开')).catch(e => note('没有设成：' + e.message)) }] : []), { sep: 1 }, { t: '插入图片或 Word 文档…', run: insertFile }, { sep: 1 }, ...exportItems(), { sep: 1 }, { t: '设置…', k: '⌘,', run: () => openPrefs(-1) }],
   编辑: () => [{ t: '撤销', k: '⌘Z', off: !state.undo, run: () => call('undo') }, { t: '重做', k: '⇧⌘Z', off: !state.redo, run: () => call('redo') }, { sep: 1 }, { t: '剪切', k: '⌘X', off: !state.selected, run: () => copy(true) }, { t: '拷贝', k: '⌘C', off: !state.objects, run: () => copy(false) }, { t: '粘贴', k: '⌘V', run: pasteMenu }, { t: '删除', k: '⌫', off: !state.selected, run: () => call('delete') }, { t: '全选', k: '⌘A', off: !state.objects, run: () => call('selectAll') }],
   操作: () => [...commandMenu('hideSelection hideAllPoints showAllHidden - toggleLabels showPointLabels hideAllLabels resetLabels - selectParents selectChildren selectSameKind selectAllPoints invertSelection - toggleLock markCenters divide fillHoles fillCommon'),
     { t: '变换', sub: call('transforms').map(c => ({ t: c[1], k: c[2], run: run(c[0]) })) }, { sep: 1 }, { t: '设置快捷键…', run: () => openPrefs(6) }],
@@ -401,7 +401,7 @@ async function copy(cut, svg = false) {
     // Safari 只允许在按键的当下写，所以图片以后再给
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': hide(png, r.objects) })])
     copied = ''   // 已经在系统剪贴板里了；别处再拷贝了东西，就不该粘出这个
-  } catch { note(native ? '剪贴板正被别的程序占用，只拷贝到了这个窗口里' : '已拷贝到 GeoSketch 内部；浏览器不让写系统剪贴板') }
+  } catch { note(native ? '剪贴板正被别的程序占用，只拷贝到了这个窗口里' : '已拷贝到 TSQX Canvas 内部；浏览器不让写系统剪贴板') }
 }
 /** 图片里有 GeoSketch 的图形就还原：先看像素，再看 PNG 的附加数据 */
 async function restore(b, x, y) {
@@ -459,7 +459,7 @@ async function save(as = false) {
       if (!r) return false
       setFile(r.path, r.name)
     } else if (window.showSaveFilePicker) {
-      handle ||= await showSaveFilePicker({ suggestedName: docName() + '.geosketch', types: [{ description: 'GeoSketch 画板', accept: { 'application/json': ['.geosketch'] } }] })
+      handle ||= await showSaveFilePicker({ suggestedName: docName() + '.geosketch', types: [{ description: 'TSQX Canvas 画板', accept: { 'application/json': ['.geosketch'] } }] })
       const w = await handle.createWritable(); await w.write(j); await w.close(); $('doc-name').value = handle.name.replace(/\.geosketch$/, '')
     } else hooks.download(docName() + '.geosketch', 'application/json', new TextEncoder().encode(j))
     savedJSON = j; note('已存储'); keep('geosketch-name', $('doc-name').value); ui.changed()
@@ -502,7 +502,7 @@ async function importFile(f, x, y) {
   if (n.endsWith('.docx')) {
     const list = call('docx', { v: b64(new Uint8Array(await f.arrayBuffer())) }); let k = 0
     for (const b of list || []) if (await restore(bytes(b), x, y)) k++
-    note(!list ? '这不是有效的 .docx 文件' : k ? `已从文档取回 ${k} 个图形` : '文档里没有 GeoSketch 的图')
+    note(!list ? '这不是有效的 .docx 文件' : k ? `已从文档取回 ${k} 个图形` : '文档里没有 TSQX Canvas 或 GeoSketch 的图')
   } else await insertImage(f, x, y)
   ui.changed()
 }

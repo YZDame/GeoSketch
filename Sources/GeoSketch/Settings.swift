@@ -218,7 +218,7 @@ struct SettingsView: View {
                     ForEach(CopyFormat.allCases) { Text($0.title).tag($0) }
                 }
             } footer: {
-                Text("PNG：粘到 Word、WPS、PPT，拷回来还能编辑。PDF：矢量，适合 Keynote、Pages；粘到 Affinity、Illustrator 里是散开的路径，没有分组，文字也是轮廓。SVG：最好改，每个对象一组、带名字，点名是文字，适合 Affinity、Illustrator、Figma、Inkscape；但 Word 不认，会粘成一段代码。\n无论选哪种，粘回 GeoSketch 都是可以编辑的图形；文件菜单里也能临时拷贝为 PDF 或 SVG。")
+                Text("PNG：粘到 Word、WPS、PPT，拷回来还能编辑。PDF：矢量，适合 Keynote、Pages；粘到 Affinity、Illustrator 里是散开的路径，没有分组，文字也是轮廓。SVG：最好改，每个对象一组、带名字，点名是文字，适合 Affinity、Illustrator、Figma、Inkscape；但 Word 不认，会粘成一段代码。\n无论选哪种，粘回 TSQX Canvas 都是可以编辑的图形；文件菜单里也能临时拷贝为 PDF 或 SVG。")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
@@ -291,7 +291,7 @@ struct SettingsView: View {
     private func exportFile() {
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.json]
-        panel.nameFieldStringValue = "GeoSketch 设置.json"
+        panel.nameFieldStringValue = "TSQX Canvas 设置.json"
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do { try PreferencesFile.encode(settings: .shared, shortcuts: .shared, workspaces: .shared).write(to: url) }
         catch { NSAlert(error: error).runModal() }

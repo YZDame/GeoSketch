@@ -22,7 +22,7 @@ func log(_ s: String) {
 struct ToolError: Error { let message: String }
 
 let serverInstructions = """
-GeoSketch 是一个 macOS 几何画板。这些工具可以画图、看图、导出，读写模板库和 .geosketch 文件，测量，调整 App 的设置和工作区。
+TSQX Canvas 是一个 macOS 几何画板。这些工具可以画图、看图、导出，读写模板库和 .geosketch 文件，测量，调整 App 的设置和工作区。
 图形用“构造脚本”表示：每行一个对象，按名字引用，例如
   A = point(0, 0)
   B = point(4, 0)
@@ -290,7 +290,7 @@ func handle(_ msg: [String: Any]) {
         reply([
             "protocolVersion": requested,
             "capabilities": ["tools": ["listChanged": false]],
-            "serverInfo": ["name": "geosketch", "title": "GeoSketch", "version": "0.3.3"],
+            "serverInfo": ["name": "geosketch", "title": "TSQX Canvas", "version": "0.3.3"],
             "instructions": serverInstructions,
         ])
     case "ping":

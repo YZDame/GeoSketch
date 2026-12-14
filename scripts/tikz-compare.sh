@@ -4,7 +4,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 OUT="${1:-build/tikz-compare}"; shift 2>/dev/null || true
-APP="build/GeoSketch.app/Contents/MacOS/GeoSketch"
+APP="build/TSQX Canvas.app/Contents/MacOS/GeoSketch"
 mkdir -p "$OUT"
 swiftc -O scripts/compare-images.swift -o "$OUT/compare-images" 2>/dev/null || { echo "编译 compare-images 失败"; exit 1; }
 CASES=("$@")

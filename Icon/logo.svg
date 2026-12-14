@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">TSQX Canvas</title>
+  <g transform="translate(256 256) scale(2) translate(-90 -90)">
+    <polygon points="10,61 61,10 82,82" fill="#65B8E6"/>
+    <polygon points="119,10 170,61 98,82" fill="#83C78D"/>
+    <polygon points="170,119 119,170 98,98" fill="#D52D36"/>
+    <polygon points="61,170 10,119 82,98" fill="#F2C65D"/>
+  </g>
+</svg>
